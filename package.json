@@ -1,0 +1,41 @@
+{
+  "name": "dcn-agent",
+  "version": "0.1.0",
+  "description": "Let an AI agent join decentral.ninja chat rooms: Playwright-driven bridge with a send gate, CLI and optional MCP server",
+  "scripts": {
+    "mcp": "node mcp-server.mjs",
+    "test": "echo \"no tests yet\" && exit 0"
+  },
+  "keywords": [
+    "decentral-ninja",
+    "agent",
+    "mcp",
+    "chat"
+  ],
+  "author": "",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "playwright": "1.65.2",
+    "zod": "4.6.7"
+  },
+  "private": true,
+  "type": "module",
+  "bin": {
+    "dcn-agent": "dcn.mjs"
+  },
+  "files": [
+    "bridge.mjs",
+    "dcn.mjs",
+    "gate.mjs",
+    "fmt.mjs",
+    "mcp-server.mjs",
+    "watch-tail.mjs",
+    "rooms.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

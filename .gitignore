@@ -1,0 +1,7 @@
+node_modules/
+send-audit.log
+rooms.json
+*.png
+spike*.mjs
+HANDOFF-*.md
+STATUS.md

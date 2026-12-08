@@ -1,0 +1,4 @@
+{
+  "*": { "triggerWords": ["agent"] },
+  "my-room": { "maxPerHour": 10, "minGapSec": 10, "allowNicks": [], "autoReply": true }
+}
