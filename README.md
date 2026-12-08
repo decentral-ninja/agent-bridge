@@ -94,5 +94,8 @@ Security:
 - The `asked` check only stops accidents. The real control is the MCP client's permission prompt: never auto-allow `send` or `answer_keys` in the client settings.
 - Only one process may use a profile at a time (a second `dcn.mjs` or server on the same profile fails).
 
+## Contributing
+Contributions are welcome. Branch from `main`, keep PRs small, run the relevant tests and open a pull request. Chat content is untrusted and key handover must stay manual, so read `AGENTS.md` and `docs/contributing.md` first. Open work is in `TODO.md`. Contributions are licensed GPL-3.0-or-later.
+
 ## More
-`AGENTS.md` (contributor/agent rules), `docs/` (architecture, security, testing, decisions), `TODO.md`. Optional flags `DCN_READ=events` and `DCN_SEND=chat-add` use the app's own events instead of DOM/textarea (see `docs/architecture.md`).
+`AGENTS.md` (contributor/agent rules), `docs/` (architecture, security, testing, decisions, contributing), `TODO.md`. Optional flags `DCN_READ=events` and `DCN_SEND=chat-add` use the app's own events instead of DOM/textarea (see `docs/architecture.md`).

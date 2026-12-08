@@ -30,4 +30,4 @@ Guidance for AI coding agents and human contributors working in this repo.
 - Tests that talk to the live app must use fresh throwaway rooms (`bridge-evt-<random>`) and two separate clients (different `DCN_PROFILE`, `DCN_NICK`, `DCN_WATCH_DIR`). Never use someone else's room.
 - Keep the message shape `{type, nickname, self, text, time}` stable: `type` is `message | locked | key-request`.
 - Reading/sending through the app's internal events (`DCN_READ=events`, `DCN_SEND=chat-add`) depends on app internals; the DOM paths are kept as fallback until the events path has proven stable.
-- Open work: `TODO.md`. Design decisions: `docs/decisions.md`.
+- Open work: `TODO.md`. Design decisions: `docs/decisions.md`. Contribution workflow: `docs/contributing.md`.
