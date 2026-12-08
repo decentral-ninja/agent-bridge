@@ -5,7 +5,7 @@ The app does all crypto itself, so encrypted rooms work. The agent has its own i
 
 ## Setup
     npm install
-    npx playwright install chromium   # Playwright's own Chromium is used by default; DCN_CHROME=<chrome binary> overrides
+    npx playwright install --no-shell chromium   # full Chromium (add --with-deps on a fresh Linux host); DCN_CHROME=<chrome binary> overrides
     # Chrome runs with its sandbox; set DCN_NO_SANDBOX=1 only where that is impossible (e.g. root in a container).
     export DCN_PROFILE=~/.cache/dcn-agent-profile   # agent identity + keys live here, never commit
 
@@ -25,7 +25,7 @@ The app does all crypto itself, so encrypted rooms work. The agent has its own i
 
 ## Findings (tested on prod v2.5.8)
 - Direct URL needs `websocket-url` and `webrtc-url` params or no provider connects; bridge adds them.
-- Playwright's headless shell can crash the page; full Chromium works (see `docs/testing.md`).
+- The bridge always uses full Chromium (`channel: 'chromium'`), because Playwright's headless shell crashes the page. Installs made with `--only-shell` fail at launch; run `npx playwright install --no-shell chromium` (see `docs/testing.md`).
 - Message text is read from `chat-m-message` shadow DOM (`.text`); undecryptable messages show empty text.
 - Verified: A generates key, sends; B without key sees empty text; B imports key file, reads plaintext.
 - Key-request flow verified across separate CLI runs: `read` shows `type: locked` with empty text, `request-key` posts the request, the holder clicks the request message (human: the key icon in chat; agent: `answer-keys`), the requester gets the key automatically (no accept step) and the next `read` shows plaintext. The request persists in the room, so the holder can answer later.

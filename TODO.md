@@ -2,7 +2,6 @@
 
 ## Decisions needed (maintainers)
 - [ ] Default `DCN_READ=events` / `DCN_SEND=chat-add`? Proven in tests; relies on app internals (`textObj`, `keyContainer`, `yjs-decrypt`). Suggest after some real use.
-- [ ] Headless crash: pass `channel: 'chromium'` when `DCN_CHROME` is unset, and document `npx playwright install chromium` (without `--only-shell`).
 - [ ] Publish to npm (`private: true` now)? Package name `dcn-agent`.
 - [ ] Default nickname with an `-agent` suffix (first run)? Optional join line is a send: off by default.
 

@@ -2,13 +2,15 @@
 // Keys/identity live in the profile dir, so the agent keeps its identity across runs.
 import { chromium } from 'playwright'
 
-const CHROME = process.env.DCN_CHROME || undefined // default: Playwright's own Chromium (npx playwright install chromium)
+const CHROME = process.env.DCN_CHROME || undefined // optional override binary; default is Playwright's full Chromium (npx playwright install --no-shell chromium)
 const WS = process.env.DCN_WS || 'wss://heroku.decentral.ninja/?keep-alive=432000000,wss://websocket.peerweb.site/?keep-alive=432000000,wss://websocket-two.peerweb.site/?keep-alive=432000000'
 const RTC = process.env.DCN_RTC || 'wss://webrtc-two.peerweb.site,wss://webrtc.peerweb.site'
 const BASE = process.env.DCN_BASE || 'https://decentral.ninja/'
 
+// channel 'chromium' = full Chromium, not the headless shell (which crashes the page after a few incoming messages); executablePath overrides it
 export const openContext = (profile = process.env.HOME + '/.cache/dcn-agent-profile', { headless = true } = {}) =>
-  chromium.launchPersistentContext(profile, { headless, executablePath: CHROME, args: process.env.DCN_NO_SANDBOX === '1' ? ['--no-sandbox'] : [], viewport: { width: 1000, height: 800 } })
+  chromium.launchPersistentContext(profile, { headless, channel: 'chromium', executablePath: CHROME, args: process.env.DCN_NO_SANDBOX === '1' ? ['--no-sandbox'] : [], viewport: { width: 1000, height: 800 } })
+    .catch(e => { throw /Executable doesn't exist/.test(e.message) ? new Error(e.message + '\nInstall full Chromium: npx playwright install --no-shell chromium') : e })
 
 // pass `context` to reuse an open browser context (one page per room, close() then closes only that page)
 export async function open (room, { nickname = 'agent-claude', profile, headless = true, context } = {}) {

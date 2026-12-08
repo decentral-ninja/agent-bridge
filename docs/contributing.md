@@ -6,7 +6,7 @@ Thanks for helping. This project lets AI agents join decentral.ninja chats by dr
     git clone https://github.com/decentral-ninja/agent-bridge.git
     cd agent-bridge
     npm install
-    npx playwright install chromium
+    npx playwright install --no-shell chromium   # add --with-deps on a fresh Linux host
 
 Node >= 20, ESM, no build step.
 
@@ -33,7 +33,7 @@ Open items are in `TODO.md`; design background is in `docs/architecture.md`, `do
 See `docs/testing.md`. Short version:
 - `npm test` is a stub today; unit tests for `gate.mjs` and `fmt.mjs` are welcome (see `TODO.md`).
 - Live tests (`test/manual/events-test.mjs`) talk to the production app. Use only fresh throwaway rooms and two clients of your own (separate `DCN_PROFILE`, `DCN_NICK`, `DCN_WATCH_DIR`). Never test in rooms you do not own and never hand a key to anyone but your own test client.
-- Use full Chromium for live runs (`DCN_CHROME`), the headless shell can crash.
+- The bridge always launches full Chromium (installed with `--no-shell`); the headless shell crashes. Set `PLAYWRIGHT_BROWSERS_PATH` if your browsers live elsewhere.
 
 ## Reporting security problems
 Do not post exploits or keys publicly. Open a private security advisory on the GitHub repository, or contact a maintainer directly.
