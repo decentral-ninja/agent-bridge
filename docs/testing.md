@@ -1,12 +1,13 @@
 # Testing
 
 ## Browser
-Playwright's default headless shell (`chromium_headless_shell`) crashed the page ("Target crashed") after about 4-5 incoming messages in a two-client room. Full Chromium did not. Until this is fixed in code, run live tests with full Chromium:
+The bridge always launches full Chromium (`channel: 'chromium'`). Playwright's default headless shell (`chromium_headless_shell`) crashed the page ("Target crashed") after about 4-5 incoming messages in a two-client room; full Chromium did not, so the shell is not used.
 
-    DCN_CHROME=$HOME/.cache/ms-playwright/chromium-<rev>/chrome-linux64/chrome \
+Install: `npx playwright install --no-shell chromium` (add `--with-deps` on a fresh Linux host). Installs made with `--only-shell` now fail at launch; run the command above to fix them.
+
+`DCN_CHROME=<chrome binary>` is an optional override and wins over the channel. `PLAYWRIGHT_BROWSERS_PATH` must contain the revision Playwright wants, e.g.:
+
     PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright node test/manual/events-test.mjs
-
-(`PLAYWRIGHT_BROWSERS_PATH` must contain the revision Playwright wants.)
 
 ## Live two-client test: `test/manual/events-test.mjs`
 Creates fresh throwaway rooms `bridge-evt-<id>-{a,b,c,f}` on the production app (rooms are not deleted) with two clients using temp profiles. 20 assertions:

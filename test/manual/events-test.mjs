@@ -1,5 +1,5 @@
 // Two-client test for DCN_READ=events / DCN_SEND=chat-add. Throwaway rooms on prod (never deleted).
-// RUN: DCN_CHROME=$HOME/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright node events-test.mjs
+// RUN: PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright node events-test.mjs
 import { open } from '../../bridge.mjs'
 import { mkdtempSync } from 'node:fs'
 import { join, dirname } from 'node:path'
